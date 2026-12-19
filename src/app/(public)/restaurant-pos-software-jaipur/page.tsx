@@ -172,15 +172,29 @@ export default function JaipurPosCostPage() {
             RestroControl charges 18% GST on top of the plan price, so the number that leaves your account is the
             total column, not the headline. These are the only two plans on sale right now.
           </p>
-          <div className="mt-6 overflow-x-auto rounded-[22px] border border-[rgba(59,29,18,.16)] bg-[#fff8ee]">
-            <table className="w-full min-w-[620px] text-left text-[14px]">
+          <div className="mt-6 space-y-3 sm:hidden">
+            {COSTS.map((row) => (
+              <div key={row.plan} className="rounded-[18px] border border-[rgba(59,29,18,.16)] bg-[#fff8ee] p-4">
+                <h3 className="text-[15px] font-bold text-[#3b1d12]">{row.plan}</h3>
+                <p className="mt-1 text-[12px] text-[#7a5138]">{row.note}</p>
+                <dl className="mt-3 space-y-1.5 text-[13px]">
+                  <div className="flex justify-between gap-3"><dt className="text-[#7a5138]">Base</dt><dd className="font-semibold text-[#3b1d12]">{row.base}</dd></div>
+                  <div className="flex justify-between gap-3"><dt className="text-[#7a5138]">GST 18%</dt><dd className="font-semibold text-[#3b1d12]">{row.gst}</dd></div>
+                  <div className="flex justify-between gap-3 border-t border-[rgba(59,29,18,.12)] pt-1.5"><dt className="font-semibold text-[#3b1d12]">Total / month</dt><dd className="font-bold text-[#c0392b]">{row.total}</dd></div>
+                  <div className="flex justify-between gap-3"><dt className="text-[#7a5138]">12 months</dt><dd className="font-semibold text-[#3b1d12]">{row.year}</dd></div>
+                </dl>
+              </div>
+            ))}
+          </div>
+          <div className="mt-6 hidden overflow-x-auto rounded-[22px] border border-[rgba(59,29,18,.16)] bg-[#fff8ee] sm:block">
+            <table className="w-full min-w-[560px] text-left text-[14px]">
               <thead className="border-b border-[rgba(59,29,18,.16)] text-[11px] uppercase tracking-[1.5px] text-[#7a5138]">
                 <tr>
                   <th scope="col" className="px-5 py-4 font-semibold">Plan</th>
                   <th scope="col" className="px-5 py-4 font-semibold">Base</th>
                   <th scope="col" className="px-5 py-4 font-semibold">GST 18%</th>
                   <th scope="col" className="px-5 py-4 font-semibold">Total / month</th>
-                  <th scope="col" className="px-5 py-4 font-semibold">12 months</th>
+                  <th scope="col" className="hidden px-5 py-4 font-semibold md:table-cell">12 months</th>
                 </tr>
               </thead>
               <tbody>
@@ -193,7 +207,7 @@ export default function JaipurPosCostPage() {
                     <td className="px-5 py-4 text-[#7a5138]">{row.base}</td>
                     <td className="px-5 py-4 text-[#7a5138]">{row.gst}</td>
                     <td className="px-5 py-4 font-bold text-[#c0392b]">{row.total}</td>
-                    <td className="px-5 py-4 text-[#7a5138]">{row.year}</td>
+                    <td className="hidden px-5 py-4 text-[#7a5138] md:table-cell">{row.year}</td>
                   </tr>
                 ))}
               </tbody>
