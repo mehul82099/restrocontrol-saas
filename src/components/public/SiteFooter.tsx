@@ -4,6 +4,7 @@ export const publicLinks = [
   ['Pricing', '/pricing'], ['About us', '/about'], ['Contact us', '/contact'],
   ['Terms of service', '/terms'], ['Privacy policy', '/privacy'],
   ['Cancellation & refunds', '/refunds'], ['Digital delivery', '/shipping'],
+  ['POS cost in Jaipur', '/restaurant-pos-software-jaipur'],
 ] as const;
 
 export default function SiteFooter() {

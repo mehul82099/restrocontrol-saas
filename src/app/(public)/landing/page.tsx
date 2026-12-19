@@ -203,7 +203,12 @@ export default function LandingPage() {
             (Rs 824.82 total) for unlimited outlets. Both include unlimited staff and orders. Start with a 14-day
             free trial - no card needed.
           </p>
-          <div className="mt-5"><Cta href="/pricing">Compare plans <ArrowRight className="w-4 h-4" /></Cta></div>
+          <div className="mt-5 flex flex-wrap items-center gap-4">
+            <Cta href="/pricing">Compare plans <ArrowRight className="w-4 h-4" /></Cta>
+            <Link href="/restaurant-pos-software-jaipur" className="text-[13px] font-semibold text-[#7a5138] underline underline-offset-4 hover:text-[#3b1d12]">
+              What a cafe POS costs in Jaipur, line by line
+            </Link>
+          </div>
         </section>
 
         {/* FAQ */}
